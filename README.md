@@ -25,7 +25,7 @@
 
 I'm a backend engineer building services in **Java / Spring Boot** and the relational data layer beneath them, with Python for supporting services and tooling. I care most about correctness under load: sound data models, deliberate transaction boundaries, and systems that are easy to test, observe and change.
 
-**Currently:** building a hospital management backend (Spring Boot, PostgreSQL, Flyway) as an individual project.
+**Recently:** built a hospital management backend (Spring Boot, PostgreSQL, Flyway) as an individual project. Open to backend roles.
 
 ## ⚙️ What I Work On
 
@@ -98,9 +98,15 @@ Ingestion ──► Kafka (event queue) ──► Java service (business logic)
 
 ## 🚀 Featured Projects
 
-### [Hospital Management System](https://github.com/BrianGMuigai/Hospital-System)
-Spring Boot backend on a 52-table PostgreSQL schema covering clinical, pharmacy and lab, billing and HR. Individual project, in development. The design notes cover where each rule is enforced (database or service layer), row-level locking for check-then-write operations, and forward-only Flyway migrations.
-`Java` `Spring Boot` `PostgreSQL` `Flyway`
+### [Hospital Management System](https://github.com/brian-labs/Hospital-System) · [Live Demo](https://YOUR-DEMO-URL) · [API Health](https://YOUR-API-URL/health)
+
+Modular Spring Boot backend on a 52-table PostgreSQL schema, handling clinical scheduling, patient intake and billing under concurrent staff access.
+
+- **Concurrency and data integrity:** Prevented double-bookings and invoice overpayments under concurrent requests with partial unique indexes and pessimistic row-level locking (`SELECT ... FOR UPDATE`) inside explicit transaction boundaries.
+- **Domain modelling:** Modelled appointment scheduling as a state machine instead of mutable boolean flags. When a doctor's availability changes, affected bookings are flagged automatically, and reschedules run as atomic cancel-and-replace transactions so the audit history is preserved.
+- **Architecture and delivery:** Permission-based RBAC through stateless JWT claims, one exception hierarchy behind a single error contract, and 20 forward-only Flyway migrations verified against a real PostgreSQL instance in GitHub Actions CI.
+
+`Java 25` `Spring Boot 4` `PostgreSQL` `Flyway` `Spring Security` `Docker` `GitHub Actions`
 
 ### [Portfolio](https://github.com/BrianGMuigai/portfolio)
 Personal site built with Next.js, TypeScript and Tailwind CSS, with CI running a type check and build on every push. Live at [brianmuigai.vercel.app](https://brianmuigai.vercel.app/).
@@ -118,8 +124,6 @@ I'm open to backend roles and happy to talk system design or data modelling.
 
 ---
 
----
-
 <div align="center">
 
 <h3><i>"Simplicity is prerequisite for reliability.<br>
@@ -128,4 +132,3 @@ Complexity is where the bugs hide."</i></h3>
 <sub><b>🐧 Fedora • Bash • ☕</b></sub>
 
 </div>
-
