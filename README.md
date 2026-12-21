@@ -100,14 +100,14 @@ Ingestion ──► Kafka (event queue) ──► Java service (business logic)
 
 ### [Hospital Management System](https://github.com/brian-labs/Hospital-System) · [Live Demo](https://hospitalsystems.vercel.app) · [API Health](https://hospital-system-31wf.onrender.com/api/health)
 
-Modular Spring Boot backend on a 52-table PostgreSQL schema, handling clinical scheduling, patient intake and billing under concurrent staff access.
+Full-stack hospital system: a Spring Boot API over a 53-table PostgreSQL schema that I designed, and a Next.js app for front-desk, clinical and billing staff. It covers patient intake, doctor scheduling and billing. Try it with `admin` / `Admin123!` (the free-tier API can take up to a minute to wake).
 
-- **Concurrency and data integrity:** Prevented double-bookings and invoice overpayments under concurrent requests with partial unique indexes and pessimistic row-level locking (`SELECT ... FOR UPDATE`) inside explicit transaction boundaries.
-- **Domain modelling:** Modelled appointment scheduling as a state machine instead of mutable boolean flags. When a doctor's availability changes, affected bookings are flagged automatically, and reschedules run as atomic cancel-and-replace transactions so the audit history is preserved.
-- **Architecture and delivery:** Permission-based RBAC through stateless JWT claims, one exception hierarchy behind a single error contract, and 20 forward-only Flyway migrations verified against a real PostgreSQL instance in GitHub Actions CI.
+- **Concurrency and data integrity:** Partial unique indexes make double booking impossible at the database level, and pessimistic row locks (`SELECT ... FOR UPDATE`) inside explicit transactions guard payments and reschedules, so an invoice cannot be overpaid.
+- **Domain modelling:** Appointments are a state machine, not mutable flags. When a doctor's availability changes, affected bookings are flagged automatically, and a reschedule runs as one atomic cancel-and-replace transaction that links the old and new appointment, who moved it and when.
+- **Architecture and delivery:** Permission-based RBAC through stateless JWT claims, one exception hierarchy behind a single error contract, and 20 forward-only Flyway migrations built against a real PostgreSQL instance in GitHub Actions CI, with frontend unit tests (Vitest) in the same pipeline.
+- **Frontend:** A time-grid doctor agenda, a rescheduling queue and permission-aware navigation in Next.js 16 with TypeScript and Tailwind.
 
-`Java 25` `Spring Boot 4` `PostgreSQL` `Flyway` `Spring Security` `Docker` `GitHub Actions`
-
+`Java 25` `Spring Boot 4` `PostgreSQL` `Flyway` `Spring Security` `Next.js` `TypeScript` `Docker` `GitHub Actions`
 ### [Portfolio](https://github.com/BrianGMuigai/portfolio)
 Personal site built with Next.js, TypeScript and Tailwind CSS, with CI running a type check and build on every push. Live at [brianmuigai.vercel.app](https://brianmuigai.vercel.app/).
 `Next.js` `TypeScript` `Tailwind CSS` `GitHub Actions`
