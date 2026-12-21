@@ -98,7 +98,7 @@ Ingestion ──► Kafka (event queue) ──► Java service (business logic)
 
 ## 🚀 Featured Projects
 
-### [Hospital Management System](https://github.com/brian-labs/Hospital-System) · [Live Demo](https://https://hospitalsystems.vercel.app) · [API Health](https://https://hospital-system-31wf.onrender.com (health))
+### [Hospital Management System](https://github.com/brian-labs/Hospital-System) · [Live Demo](https://hospitalsystems.vercel.app) · [API Health](https://hospital-system-31wf.onrender.com/health)
 
 Modular Spring Boot backend on a 52-table PostgreSQL schema, handling clinical scheduling, patient intake and billing under concurrent staff access.
 
