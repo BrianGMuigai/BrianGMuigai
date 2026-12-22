@@ -100,7 +100,7 @@ Ingestion ──► Kafka (event queue) ──► Java service (business logic)
 
 ### [Hospital Management System](https://github.com/brian-labs/Hospital-System) · [Live Demo](https://hospitalsystems.vercel.app) · [API Health](https://hospital-system-31wf.onrender.com/api/health)
 
-Full-stack hospital system: a Spring Boot API over a 53-table PostgreSQL schema that I designed, and a Next.js app for front-desk, clinical and billing staff. It covers patient intake, doctor scheduling and billing. Try it with `admin` / `Admin123!` (the free-tier API can take up to a minute to wake).
+Full-stack hospital system: a Spring Boot API over a 53-table PostgreSQL schema that I designed, and a Next.js app for front-desk, clinical and billing staff. It covers patient intake, doctor scheduling and billing. Try it with `reception` / `Demo123!` (the free-tier API can take up to a minute to wake).
 
 - **Concurrency and data integrity:** Partial unique indexes make double booking impossible at the database level, and pessimistic row locks (`SELECT ... FOR UPDATE`) inside explicit transactions guard payments and reschedules, so an invoice cannot be overpaid.
 - **Domain modelling:** Appointments are a state machine, not mutable flags. When a doctor's availability changes, affected bookings are flagged automatically, and a reschedule runs as one atomic cancel-and-replace transaction that links the old and new appointment, who moved it and when.
